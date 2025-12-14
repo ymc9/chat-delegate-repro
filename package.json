@@ -1,0 +1,21 @@
+{
+  "name": "zenstack-app",
+  "version": "1.0.0",
+  "description": "Scaffolded with create-zenstack",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx main.ts"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^25.0.2",
+    "@zenstackhq/cli": "^3.0.0-beta.29",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@zenstackhq/orm": "^3.0.0-beta.29",
+    "better-sqlite3": "^12.5.0"
+  }
+}

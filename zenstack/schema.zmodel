@@ -1,0 +1,25 @@
+datasource db {
+    provider = 'sqlite'
+    url = 'file:./dev.db'
+}
+
+model Chat {
+    id       Int       @id @default(autoincrement())
+    messages Message[]
+}
+
+model Message {
+    id     Int    @id @default(autoincrement())
+    type   String
+    chat   Chat?  @relation(fields: [chatId], references: [id], onDelete: Cascade)
+    chatId Int?
+    @@delegate(type)
+}
+
+model DiscordMessage extends Message {
+    discordId Int
+}
+
+model TelegramMessage extends Message {
+    tgId BigInt @unique @map('tg_id')
+}
